@@ -14,5 +14,5 @@ jobs:
           operation: create
           scope: subscription
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION }}
-          template-file: ./NetworkWatcherLab/main.bicep
+          template-file: ${{ github.workspace }}/NetworkWatcherLab/main.bicep
         
