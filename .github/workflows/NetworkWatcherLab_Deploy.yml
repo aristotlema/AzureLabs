@@ -1,0 +1,18 @@
+name: NetworkWatcherLab_Deploy
+on: workflow_dispatch
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: azure/login@v3
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+      - uses: Azure/bicep-deploy@v2
+        with:
+          type: deployment
+          operation: create
+          scope: subscription
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION }}
+          template-file: ./NetworkWatcherLab/main.bicep
+        
