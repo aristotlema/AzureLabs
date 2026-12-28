@@ -1,0 +1,15 @@
+name: NetworkWatcherLab_Destroy
+on: workflow_dispatch
+
+jobs:
+  delete-resourceGroup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: azure/login@v3
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+      - uses: azure/cli@v3
+        with:
+          inlineScript: |
+              if $(az group exists --name NetworkWatcherLabTest); then `
+              az group delete --name NetworkWatcherLabTest -y 
