@@ -12,9 +12,7 @@ jobs:
         with:
           type: deployment
           operation: create
-          name: NetworkWatcherLab_Deployment
           scope: subscription
-          location: centralus
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION }}
-          template-file: ${{ github.workspace }}/NetworkWatcherLab/main.bicep
+          template-file: ./NetworkWatcherLab/main.bicep
         
